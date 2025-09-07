@@ -1,0 +1,12 @@
+- name: Configure Web Server
+  hosts: ws
+  tasks:
+    - name: Install IIS
+      win_feature:
+        name: Web-Server
+        state: present
+
+    - name: Deploy test page
+      win_copy:
+        content: "Hello Testing Ansible from Production!"
+        dest: C:\\inetpub\\wwwroot\\index.html
